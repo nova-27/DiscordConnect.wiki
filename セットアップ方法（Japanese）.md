@@ -20,19 +20,41 @@ Token: xxxx
 ChannelID: 000000000000000000
 Prefix: !
 
-toMinecraft: "§9[Discord] §f<{name}>"
+toMinecraft: "§9[Discord] §f<{name}> "
 toDiscord: "*({server})* **{sender}** : {message}"
 PlayingGame: サーバー稼働中！（{players}/{max}人）
 ```
 ### Token
-Spigotなどのサーバーにいるプレイヤーが0人になって、何分後にそのサーバーを閉じるかを設定します。  
-BungeeCord自体は自動的に閉じません。
-### SocketPort
-BungeeCordとSpigotの情報通信に使うポート番号を指定します。  
-通常はデフォルトのままでOKです。  
-既に30000ポートが使われている場合は、変更してください。  
-**そのポートを一般公開（ポート転送設定）しないでください！！**  
-内部通信向けに作られた簡易的なものとなっているので、悪用される場合があります。
+Discordボットのトークンを入力します。  
+トークンの取得についてはググってください...
+### ChannelID
+マインクラフトとチャットを連携するDiscordチャンネルのIDを入力します。  
+そのチャンネルは全員が使えるように権限を設定しておくといいです。
+#### チャンネルIDの調べ方
+`ユーザー設定`を開き、左メニューから`テーマ`を選択します。    
+`詳細設定`の`開発者モード`を有効にします。  
+`ユーザー設定`を閉じます。  
+![開発者モード](image/developer_mode.png)  
+チャンネルIDを取得したいチャンネル上で右クリックをして、`IDをコピー` を選びます。   
+![チャンネルIDのコピー](image/copy_channelid.png)  
+これでクリップボードにIDがコピーされました。
+### Prefix
+Discord上のbotコマンドの接頭辞を設定します。  
+!の場合、ヘルプコマンドは「!help」となります（**現在はコマンド未実装**）
+### toMinecraft
+DiscordのメッセージをMinecraftへ送信するときのフォーマットを設定します。    
+{name}はDiscordのユーザー名に置き換えられます。  
+### toDiscord
+MinecraftのチャットメッセージをDiscordへ送信するときのフォーマットを設定します。   
+{server}は送信元**Spigotサーバー名**に置き換えられます。    
+{sender}はMinecraftのユーザー名に置き換えられます。  
+{message}はメッセージに置き換えられます。  
+![discordへ](image/to_discord.png)
+### PlayingGame
+ボットで`プレイ中`と表示する文字を設定します。  
+{players}は接続中のプレイヤー数、{max}は最大接続可能人数に置き換えられます。  
+例:「サーバーに{players}/{max}人います→サーバーに1/20人います（をプレイ中）」  
+![プレイ中のゲーム](image/playing_game.png)
 
 ## サーバーのテスト
 BungeeCordを起動し、コンソールにエラーが出ないか確認してください。  
