@@ -48,7 +48,7 @@ Discord上のbotコマンドの接頭辞を設定します（**v2.0時点では�
 ### toMinecraftFormat
 DiscordのメッセージをMinecraftへ送信するときのフォーマットを設定します。    
 {name}はDiscordのユーザー名に置き換えられます。
-{channel_name}は送信元のチャンネル名に置き換えられます。
+{channel_name}は送信元のチャンネル名に置き換えられます。  
 ![Minecraftへ](image/to_minecraft.png)
 ### toDiscordFormat
 MinecraftのチャットメッセージをDiscordへ送信するときのフォーマットを設定します。   
