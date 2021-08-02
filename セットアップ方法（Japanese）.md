@@ -1,9 +1,10 @@
-# セットアップの仕方（v2.0）
-このwikiではセットアップの仕方を解説します。
+# セットアップの仕方（v2.3）
+このページではセットアップの仕方を解説します。
 
 1. [プラグインのインストール](#プラグインのインストール)
 2. [configの編集](#configの編集)
 3. [サーバーのテスト](#サーバーのテスト)
+4. [LunaChat併用時の注意](#LunaChat併用時の注意)
 
 ## プラグインのインストール
 1. プラグインの[最新バージョン](https://github.com/nova-27/DiscordConnect/releases)をダウンロードします。  
@@ -21,6 +22,13 @@ playingGameName: サーバー稼働中！（{players}/{max}人）
 prefix: "!"
 toMinecraftFormat: "§9[Discord§7({channel_name})§9] §f<{name}>"
 toDiscordFormat: "*({server})* **{sender}** : {message}"
+updateCheck: true
+
+# LunaChat使用時にのみ有効 (Only when using the LunaChat plugin)
+japanizeFormat: "*({server})* **{sender}** __JP__: {japanized}"
+
+# この値は変更しないでください！ (Don't change the value!)
+configVersion: 3
 ```
 ### token
 Discordボットのトークンを入力します。  
@@ -43,7 +51,7 @@ Discordボットのトークンを入力します。
 例:「サーバーに{players}/{max}人います→サーバーに1/20人います（をプレイ中）」  
 ![プレイ中のゲーム](image/playing_game.png)
 ### prefix
-Discord上のbotコマンドの接頭辞を設定します（**v2.0時点では未実装**）  
+Discord上のbotコマンドの接頭辞を設定します（**v2.3時点では未実装**）  
 !の場合、ヘルプコマンドは「!help」となります
 ### toMinecraftFormat
 DiscordのメッセージをMinecraftへ送信するときのフォーマットを設定します。    
@@ -56,7 +64,25 @@ MinecraftのチャットメッセージをDiscordへ送信するときのフォ�
 {sender}はMinecraftのユーザー名に置き換えられます。  
 {message}はメッセージに置き換えられます。  
 ![discordへ](image/to_discord.png)
+### updateCheck
+起動毎にプラグインの新しいバージョンがあるか確認します。  
+falseでこの機能を無効にできます。
+### japanizeFormat
+（LunaChatを使っている場合のみ有効）  
+LunaChatのグローバルチャンネルに送信されたJapanize変換後の文字をDiscordに転送するときのフォーマットを設定します。  
+{server}は送信元Spigotサーバー名に置き換えられます  
+{sender}はMinecraftのユーザー名に置き換えられます。  
+{japanized}はJapanize変換後のメッセージに置き換えられます。  
+{original}はJapanize変換前のメッセージに置き換えられます。  
+![LunaChat](image/lunachat.png)
+### configVersion
+configのアップデートを検知するために使用される値です  
+**むやみに変更しないでください**
 
 ## サーバーのテスト
 BungeeCordを再起動、またはコンソールで`discon reload`してconfigを再読込し、コンソールにエラーが出ないか確認してください。  
 これでセットアップは完了です。
+
+## LunaChat併用時の注意
+必ずLunaChatの`config.yml`の`globalChannel`にグローバルチャンネル名を入力してください。  
+設定しないとメッセージが転送されません。
