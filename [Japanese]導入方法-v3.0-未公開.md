@@ -16,12 +16,13 @@
 ## Botの作成
 [Botアカウントの作成](https://discordpy.readthedocs.io/ja/latest/discord.html) などのページを参考にBotを作成します。  
 Botの招待リンクを作成する時、`OAuth2 URL Generator`の`SCOPES`で`applications.commands`にチェックを入れてください。  
-Discordのスラッシュコマンド機能を利用するために必要です。  
+Discordのスラッシュコマンド機能を利用するために必要です。 
+![OAuth2 URL Generator](image/oauth_url.png)
 
 ## 開発者モードの有効化
 チャンネルIDのコピーを行うためには、開発者モードを有効化する必要があります。    
-`ユーザー設定`を開き、左メニューから`テーマ`を選択します。    
-`詳細設定`の`開発者モード`を有効にします。  
+`ユーザー設定`を開き、左メニューから`詳細設定`を選択します。    
+`開発者モード`を有効にします。  
 `ユーザー設定`を閉じます。  
 ![開発者モード](image/developer_mode.png)  
 
@@ -49,40 +50,44 @@ configVersion: 5
 Discordボットのトークンを入力します。  
 [Botの作成](#Botの作成) で作成したBotのtokenを入力します。  
 
+![トークンのコピー](image/bot_token.png)
+
 ### chatChannelIDs
 マインクラフトとチャットを連携するDiscordチャンネルのIDを入力します。  
 そのチャンネルは全員が使えるように権限を設定しておくといいです。  
 複数指定できます。
 #### チャンネルIDの調べ方
 チャンネルIDを取得したいチャンネル上で右クリックをして、`IDをコピー` を選びます。   
+
 ![チャンネルIDのコピー](image/copy_channelid.png)  
 
 ### playingGameName
 ボットで`プレイ中`と表示する文字を設定します。  
-{players}は接続中のプレイヤー数、{max}は最大接続可能人数に置き換えられます。  
-例:「サーバーに{players}/{max}人います→サーバーに1/20人います（をプレイ中）」  
+`{players}`は接続中のプレイヤー数、`{max}`は最大接続可能人数に置き換えられます。  
+例:`サーバー稼働中！（{players}/{max}人）` -> `サーバー稼働中！（0/∞人）`
+
 ![プレイ中のゲーム](image/playing_game.png)
 
 ### globalCmdAlias
 Discord上のbotコマンドのグローバルコマンドを設定します。  
 `discon`の場合、ヘルプコマンドは`/discon help`となります
 
+![エイリアス](image/alias.png)
+
 ### adminRole
 管理者専用コマンドを実行できる役職名（ロール名）を入力します。  
 reloadコマンド等は、adminRoleに指定されたロールを持っている人のみが実行できます。  
 
 ### toMinecraftFormat
-DiscordのメッセージをMinecraftへ送信するときのフォーマットを設定します。    
-{name}はDiscordのユーザー名に置き換えられます。
-{channel_name}は送信元のチャンネル名に置き換えられます。  
-![Minecraftへ](image/to_minecraft.png)
+DiscordのメッセージをMinecraftへ送信するときのフォーマットを設定します。  
+`{name}`はDiscordのユーザー名に置き換えられます。  
+`{channel_name}`は送信元のチャンネル名に置き換えられます。
 
 ### toDiscordFormat
 MinecraftのチャットメッセージをDiscordへ送信するときのフォーマットを設定します。   
-{server}は送信元**Spigotサーバー名**に置き換えられます。    
-{sender}はMinecraftのユーザー名に置き換えられます。  
-{original}はメッセージに置き換えられます。  
-![discordへ](image/to_discord.png)
+`{server}`は送信元**Spigotサーバー名**に置き換えられます。    
+`{sender}`はMinecraftのユーザー名に置き換えられます。  
+`{original}`はメッセージに置き換えられます。
 
 ### updateCheck
 起動毎にプラグインの新しいバージョンがあるか確認します。  
@@ -95,9 +100,7 @@ LunaChatのグローバルチャンネルに送信されたメッセージをJap
 `{server}`は送信元Spigotサーバー名に置き換えられます  
 `{sender}`はMinecraftのユーザー名に置き換えられます。  
 `{original}`はJapanize変換前のメッセージに置き換えられます。  
-`{japanized}`はJapanize変換後のメッセージに置き換えられます。  
-
-![LunaChat](image/lunachat.png)
+`{japanized}`はJapanize変換後のメッセージに置き換えられます。
 
 ### configVersion
 configのアップデートを検知するために使用される値です  
@@ -105,7 +108,7 @@ configのアップデートを検知するために使用される値です
 
 ## サーバーのテスト
 BungeeCordを再起動、またはコンソールで`discon reload`してconfigを再読込し、コンソールにエラーが出ないことを確認してください。  
-これでセットアップは完了です。
+これで導入は完了です。
 
 ## LunaChat併用時の注意
 必ずLunaChatの`config.yml`の`globalChannel`にグローバルチャンネル名を入力してください。  
