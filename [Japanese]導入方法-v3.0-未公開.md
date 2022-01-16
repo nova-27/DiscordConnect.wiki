@@ -2,6 +2,7 @@
 このページでは導入方法を説明します。
 
 1. [プラグインのインストール](#プラグインのインストール)
+2. [Botの作成](#Botの作成)
 2. [configの編集](#configの編集)
 3. [サーバーのテスト](#サーバーのテスト)
 4. [LunaChat併用時の注意](#LunaChat併用時の注意)
@@ -10,6 +11,11 @@
 1. プラグインの [最新バージョン](https://github.com/nova-27/DiscordConnect/releases) をダウンロードします。  
 2. ダウンロードした`DiscordConnect-x.x.jar`をBungeeCordの`plugins`に入れます
 3. BungeeCordを起動すると、`plugins`に`DiscordConnect`フォルダが作成されて、その中に`config.yml`及び`messages.yml`が生成されます。
+
+## Botの作成
+[Botアカウントの作成](https://discordpy.readthedocs.io/ja/latest/discord.html) などのページを参考にBotを作成します。  
+Botの招待リンクを作成する時、`OAuth2 URL Generator`の`SCOPES`で`applications.commands`にチェックを入れてください。  
+Discordのスラッシュコマンド機能を利用するために必要です。  
 
 ## configの編集
 `plugins/DiscordConnect/config.yml`を開きます。
