@@ -1,5 +1,5 @@
-# セットアップの仕方（v2.3）
-このページではセットアップの仕方を解説します。
+# セットアップ方法
+このページではDiscordConnectをBungeeCordプロキシに導入する方法を解説します。
 
 1. [プラグインのインストール](#プラグインのインストール)
 2. [configの編集](#configの編集)
@@ -8,7 +8,7 @@
 
 ## プラグインのインストール
 1. プラグインの[最新バージョン](https://github.com/nova-27/DiscordConnect/releases)をダウンロードします。  
-2. ダウンロードした`DiscordConnect-x.x.jar`をBungeecordの`plugins`に入れます
+2. ダウンロードした`DiscordConnect-x.x.jar`をBungeeCordの`plugins`に入れます
 3. BungeeCordを起動すると、`plugins`に`DiscordConnect`フォルダが作成されて、その中に`config.yml`及び`messages.yml`が生成されます。
 
 ## configの編集
@@ -16,26 +16,25 @@
 ```yaml
 token: xxxx
 chatChannelIDs:
-- 000000000000000000
+  - 000000000000000000
 playingGameName: サーバー稼働中！（{players}/{max}人）
 
-prefix: "!"
-toMinecraftFormat: "§9[Discord§7({channel_name})§9] §f<{name}>"
+toMinecraftFormat: "§9[Discord§7({channel_name})§9] §f<{name}> {message}"
 toDiscordFormat: "*({server})* **{sender}** : {message}"
+
+hiddenServers:
+  - test
+
 updateCheck: true
-
-# LunaChat使用時にのみ有効 (Only when using the LunaChat plugin)
-japanizeFormat: "*({server})* **{sender}** __JP__: {japanized}"
-
 # この値は変更しないでください！ (Don't change the value!)
-configVersion: 3
+configVersion: 5
 ```
 ### token
 Discordボットのトークンを入力します。  
-トークンの取得方法についてはググってください...
+**[Discord Developer Portal](https://discord.com/developers/applications/)で`MESSAGE CONTENT INTENT`を有効にする必要があります。**
+![MESSAGE CONTENT INTENT](image/message_content_intent.png)
 ### chatChannelIDs
-マインクラフトとチャットを連携するDiscordチャンネルのIDを入力します。  
-そのチャンネルは全員が使えるように権限を設定しておくといいです。  
+Minecraftとチャットを連携するDiscordチャンネルのIDを入力します。   
 複数指定できます。
 #### チャンネルIDの調べ方
 `ユーザー設定`を開き、左メニューから`テーマ`を選択します。    
@@ -49,14 +48,12 @@ Discordボットのトークンを入力します。
 ボットで`プレイ中`と表示する文字を設定します。  
 {players}は接続中のプレイヤー数、{max}は最大接続可能人数に置き換えられます。  
 例:「サーバーに{players}/{max}人います→サーバーに1/20人います（をプレイ中）」  
-![プレイ中のゲーム](image/playing_game.png)
-### prefix
-Discord上のbotコマンドの接頭辞を設定します（**v2.3時点では未実装**）  
-!の場合、ヘルプコマンドは「!help」となります
+![playingGame](image/playing_game.png)
 ### toMinecraftFormat
 DiscordのメッセージをMinecraftへ送信するときのフォーマットを設定します。    
-{name}はDiscordのユーザー名に置き換えられます。
+{name}はDiscordのユーザー名に置き換えられます。（表示名ではありません）  
 {channel_name}は送信元のチャンネル名に置き換えられます。  
+{message}は本文や添付ファイルのリンクに置き換えられます。
 ![Minecraftへ](image/to_minecraft.png)
 ### toDiscordFormat
 MinecraftのチャットメッセージをDiscordへ送信するときのフォーマットを設定します。   
@@ -64,23 +61,19 @@ MinecraftのチャットメッセージをDiscordへ送信するときのフォ�
 {sender}はMinecraftのユーザー名に置き換えられます。  
 {message}はメッセージに置き換えられます。  
 ![discordへ](image/to_discord.png)
+### hiddenServers
+チャットやアクティビティ（移動メッセージなど）をDiscordに転送しないSpigotサーバー名を設定します。  
+サーバー名はBungeeCordの`config.yml`の`servers`に記載されているものを指定します。  
+複数指定できます。
 ### updateCheck
 起動毎にプラグインの新しいバージョンがあるか確認します。  
 falseでこの機能を無効にできます。
-### japanizeFormat
-（LunaChatを使っている場合のみ有効）  
-LunaChatのグローバルチャンネルに送信されたJapanize変換後の文字をDiscordに転送するときのフォーマットを設定します。  
-{server}は送信元Spigotサーバー名に置き換えられます  
-{sender}はMinecraftのユーザー名に置き換えられます。  
-{japanized}はJapanize変換後のメッセージに置き換えられます。  
-{original}はJapanize変換前のメッセージに置き換えられます。  
-![LunaChat](image/lunachat.png)
 ### configVersion
 configのアップデートを検知するために使用される値です  
 **むやみに変更しないでください**
 
 ## サーバーのテスト
-BungeeCordを再起動、またはコンソールで`discon reload`してconfigを再読込し、コンソールにエラーが出ないか確認してください。  
+BungeeCordを再起動するかコンソールで`discon reload`してconfigを再読込し、コンソールにエラーが出ないか確認してください。  
 これでセットアップは完了です。
 
 ## LunaChat併用時の注意
