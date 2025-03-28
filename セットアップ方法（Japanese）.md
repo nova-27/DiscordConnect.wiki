@@ -78,4 +78,6 @@ BungeeCordを再起動するかコンソールで`discon reload`してconfigを�
 
 ## LunaChat併用時の注意
 必ずLunaChatの`config.yml`の`globalChannel`にグローバルチャンネル名を入力してください。  
-設定しないとメッセージが転送されません。
+設定しないとメッセージが転送されません。  
+**LunaChat導入時はhiddenServersの設定に関わらずglobalChannelのメッセージは全てDiscordに転送されるため、
+隠したい場合はhiddenServers専用のLunaChatチャンネルを作成してください。**
